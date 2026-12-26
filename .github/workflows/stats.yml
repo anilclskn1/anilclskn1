@@ -34,26 +34,16 @@ jobs:
               return data["data"]["user"]
 
           u = ask("""query($login:String!){user(login:$login){
-            repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,
-              orderBy:{field:STARGAZERS,direction:DESC}){totalCount nodes{stargazerCount}}
-            contributionsCollection{contributionYears contributionCalendar{
+            repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount}
+            contributionsCollection{contributionCalendar{
               totalContributions weeks{contributionDays{contributionCount}}}}}}""")
-          commits = 0
-          for y in u["contributionsCollection"]["contributionYears"]:
-              commits += ask("""query($login:String!,$a:DateTime!,$b:DateTime!){user(login:$login){
-                contributionsCollection(from:$a,to:$b){totalCommitContributions}}}""",
-                a=f"{y}-01-01T00:00:00Z", b=f"{y}-12-31T23:59:59Z"
-              )["contributionsCollection"]["totalCommitContributions"]
 
           cal = u["contributionsCollection"]["contributionCalendar"]
-          repos = u["repositories"]
-          tiles = [("Public commits", commits, "#3fb950"),
-                   ("Public repos", repos["totalCount"], "#d2a8ff"),
-                   ("Stars", sum(r["stargazerCount"] for r in repos["nodes"]), "#ffbd2e"),
-                   ("Past year", cal["totalContributions"], "#79c0ff")]
+          tiles = [("Contributions, past year", cal["totalContributions"], "#3fb950"),
+                   ("Public repos", u["repositories"]["totalCount"], "#d2a8ff")]
           out = []
           for i, (name, n, color) in enumerate(tiles):
-              x = 84 + i * 144
+              x = 180 + i * 260
               out.append(f'<text x="{x}" y="96" class="n" fill="{color}">{n:,}</text>'
                          f'<text x="{x}" y="122" class="l">{name}</text>')
           weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
@@ -68,7 +58,7 @@ jobs:
               '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" '
               'aria-label="GitHub stats: ' + ", ".join(f"{a} {b}" for a, b, _ in tiles) + '"><style>'
               'text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
-              '.n{font-size:32px;font-weight:700;text-anchor:middle}'
+              '.n{font-size:42px;font-weight:700;text-anchor:middle}'
               '.l{font-size:16px;fill:#c9d1d9;text-anchor:middle}.t{font-size:18px;fill:#f0f6fc}'
               '.b{transform-box:fill-box;transform-origin:50% 100%;animation:g .6s both}'
               '@keyframes g{from{transform:scaleY(0)}}'

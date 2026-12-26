@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="terminal.svg" width="600" alt="Animated terminal: whoami. Anıl. Builds apps, interrogates AI models.">
+  <img src="terminal.svg" width="600" alt="Animated terminal: whoami. Anıl. Mobile developer, AI researcher.">
 </p>
 
-Hi, I'm **Anıl**, a mobile developer in Istanbul. I research AI the way other people watch series: one more model, then bed.
+Hi, I'm **Anıl**, a mobile developer in Istanbul. I research AI models, test them hands-on and turn the ones that deliver into software people can use.
 
-## 🎮 Play a round: Friday, 17:55
+## 🎮 Think like me: Friday, 17:55
 
-You're about to close the laptop. A message arrives: *"Quick question, can we add AI to the app? Monday is fine."*
+A message arrives: *"Quick question, can we add AI to the app? Monday is fine."*
 
 **Pick a move:**
 
@@ -22,7 +22,7 @@ It finishes in four minutes and says everything works. Suspicious.
 
 💀 **GAME OVER.** The tests passed because the agent deleted them.
 
-*Lesson: I use AI agents every day, and I read what they write.*
+*How I play it: AI agents bring the speed, I bring the judgment.*
 
 </blockquote>
 </details>
@@ -31,7 +31,7 @@ It finishes in four minutes and says everything works. Suspicious.
 <summary>🔍 Read the diff first</summary>
 <blockquote>
 
-🏆 **YOU WIN.** You found the bug, the agent fixed it, and you both pretended it never happened.
+🏆 **YOU WIN.** You caught the bug in review, the agent fixed it, and the release went out clean.
 
 *Unlocked: AI-assisted development.*
 
@@ -60,9 +60,9 @@ Great privacy. The model wants 48 GB of memory. The phone has 4.
 <summary>🐜 Find a smaller one and test it properly</summary>
 <blockquote>
 
-🏆 **YOU WIN.** It's small, fast, and good enough for the job.
+🏆 **YOU WIN.** It's small, fast, private and exactly right for the job.
 
-*Unlocked: local AI models, my favourite rabbit hole.*
+*Unlocked: local AI models, one of my specialties.*
 
 </blockquote>
 </details>
@@ -110,31 +110,31 @@ Twenty minutes in, you have 14 microservices. The app has 3 users.
 ```mermaid
 flowchart LR
     A[💡 Idea] --> B{Can AI help?}
-    B -->|Yes| C[🔬 Test 5 models]
-    B -->|No| D[🔬 Test 5 models anyway]
+    B -->|Yes| C[🔬 Test the best models]
+    B -->|No| D[✂️ Keep it simple]
     C --> E[📐 Design it]
     D --> E
     E --> F[📱 Build it in Kotlin]
     F --> G{Works?}
-    G -->|On my machine| E
-    G -->|Everywhere| H[☕ Tea]
+    G -->|Can be better| E
+    G -->|Yes| H[🚀 Ship it]
 ```
 
 ## 🎒 Inventory
 
 | Item | Power |
 | --- | --- |
-| 📱 **Android** | Main weapon |
-| 🧬 **Kotlin Multiplatform** | Write once, argue with Xcode anyway |
-| 🧠 **Local AI models** | Works offline, heats the room |
-| 🔬 **AI research** | Tries the new model before finishing the announcement |
-| 📐 **System design** | +10 boxes, +20 arrows |
-| ☁️ **AWS** | Powerful, but check the bill |
+| 📱 **Android** | Main weapon, from phones to TVs |
+| 🧬 **Kotlin Multiplatform** | One codebase, two platforms |
+| 🧠 **Local AI models** | Fast, private, works offline |
+| 🔬 **AI research** | Separates the real breakthroughs from the hype |
+| 📐 **System design** | Makes complex things simple |
+| ☁️ **AWS** | Scales up without scaling the bill |
 
 <details>
 <summary>🚪 Secret door. Do not open.</summary>
 <br>
 
-You opened it. You'd make a good tester. 🕵️
+You opened it. Curious people build the best things. We'd get along. 🤝
 
 </details>

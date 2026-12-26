@@ -74,7 +74,7 @@ jobs:
               '@keyframes g{from{transform:scaleY(0)}}'
               '@media(prefers-reduced-motion:reduce){.b{animation:none}}</style>'
               '<rect x="1" y="1" width="598" height="258" rx="12" fill="#161b22" stroke="#30363d"/>'
-              '<text x="28" y="40" class="t">$ prove --i-actually-work</text>' + "".join(out) +
+              '<text x="28" y="40" class="t">$ stats --live</text>' + "".join(out) +
               '<text x="300" y="240" class="l">contributions per week</text></svg>')
           PY
           python3 /tmp/stats.py

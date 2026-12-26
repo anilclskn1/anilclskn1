@@ -1,0 +1,87 @@
+name: Update stats card
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw stats.svg
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          cat > /tmp/stats.py <<'PY'
+          import json, os, urllib.request
+
+          def ask(query, **variables):
+              variables["login"] = os.environ["LOGIN"]
+              req = urllib.request.Request(
+                  "https://api.github.com/graphql",
+                  json.dumps({"query": query, "variables": variables}).encode(),
+                  {"Authorization": "Bearer " + os.environ["TOKEN"]})
+              data = json.load(urllib.request.urlopen(req, timeout=30))
+              if data.get("errors"):
+                  raise SystemExit(data["errors"])
+              return data["data"]["user"]
+
+          u = ask("""query($login:String!){user(login:$login){
+            repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,
+              orderBy:{field:STARGAZERS,direction:DESC}){totalCount nodes{stargazerCount}}
+            contributionsCollection{contributionYears contributionCalendar{
+              totalContributions weeks{contributionDays{contributionCount}}}}}}""")
+          commits = 0
+          for y in u["contributionsCollection"]["contributionYears"]:
+              commits += ask("""query($login:String!,$a:DateTime!,$b:DateTime!){user(login:$login){
+                contributionsCollection(from:$a,to:$b){totalCommitContributions}}}""",
+                a=f"{y}-01-01T00:00:00Z", b=f"{y}-12-31T23:59:59Z"
+              )["contributionsCollection"]["totalCommitContributions"]
+
+          cal = u["contributionsCollection"]["contributionCalendar"]
+          repos = u["repositories"]
+          tiles = [("Commits", commits, "#3fb950"),
+                   ("Public repos", repos["totalCount"], "#d2a8ff"),
+                   ("Stars", sum(r["stargazerCount"] for r in repos["nodes"]), "#ffbd2e"),
+                   ("Past year", cal["totalContributions"], "#79c0ff")]
+          out = []
+          for i, (name, n, color) in enumerate(tiles):
+              x = 84 + i * 144
+              out.append(f'<text x="{x}" y="96" class="n" fill="{color}">{n:,}</text>'
+                         f'<text x="{x}" y="122" class="l">{name}</text>')
+          weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
+          top = max(weeks + [1])
+          step = 544 / max(len(weeks), 1)
+          for i, n in enumerate(weeks):
+              h = 3 + 57 * n / top
+              out.append(f'<rect class="b" style="animation-delay:{i * .02:.2f}s" x="{28 + i * step:.1f}" '
+                         f'y="{212 - h:.1f}" width="{step - 3:.1f}" height="{h:.1f}" rx="2" '
+                         f'fill="{"#3fb950" if n else "#30363d"}"/>')
+          open("stats.svg", "w").write(
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" '
+              'aria-label="GitHub stats: ' + ", ".join(f"{a} {b}" for a, b, _ in tiles) + '"><style>'
+              'text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
+              '.n{font-size:32px;font-weight:700;text-anchor:middle}'
+              '.l{font-size:16px;fill:#c9d1d9;text-anchor:middle}.t{font-size:18px;fill:#f0f6fc}'
+              '.b{transform-box:fill-box;transform-origin:50% 100%;animation:g .6s both}'
+              '@keyframes g{from{transform:scaleY(0)}}'
+              '@media(prefers-reduced-motion:reduce){.b{animation:none}}</style>'
+              '<rect x="1" y="1" width="598" height="258" rx="12" fill="#161b22" stroke="#30363d"/>'
+              '<text x="28" y="40" class="t">$ prove --i-actually-work</text>' + "".join(out) +
+              '<text x="300" y="240" class="l">contributions per week</text></svg>')
+          PY
+          python3 /tmp/stats.py
+
+      - name: Save it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.svg
+          git diff --cached --quiet || (git commit -m "Update stats" && git push)

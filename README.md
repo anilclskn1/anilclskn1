@@ -102,7 +102,7 @@ Twenty minutes in, you have 14 microservices. The app has 3 users.
 ## 📊 Scoreboard
 
 <p align="center">
-  <img src="stats.svg" width="600" alt="My GitHub stats: commits, public repos, stars and weekly contributions">
+  <img src="stats.svg" width="600" alt="My GitHub stats: public commits, public repos, stars and weekly contributions">
 </p>
 
 ## 🗺️ How my ideas become software

@@ -47,7 +47,7 @@ jobs:
 
           cal = u["contributionsCollection"]["contributionCalendar"]
           repos = u["repositories"]
-          tiles = [("Commits", commits, "#3fb950"),
+          tiles = [("Public commits", commits, "#3fb950"),
                    ("Public repos", repos["totalCount"], "#d2a8ff"),
                    ("Stars", sum(r["stargazerCount"] for r in repos["nodes"]), "#ffbd2e"),
                    ("Past year", cal["totalContributions"], "#79c0ff")]
